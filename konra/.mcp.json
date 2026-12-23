@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "konra": { "type": "http", "url": "https://conectar.konraai.com/mcp" }
+  }
+}

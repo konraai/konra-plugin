@@ -1,0 +1,54 @@
+{
+  "name": "konra",
+  "version": "1.0.0",
+  "description": "Consulte os resultados do atendimento por WhatsApp da sua empresa no Konra e ajuste o Guardião, o Baruk e o Anjo com revisão humana.",
+  "author": { "name": "Konra AI", "email": "contato@konra.ai", "url": "https://konraai.com" },
+  "homepage": "https://conectar.konraai.com/",
+  "keywords": ["whatsapp", "atendimento", "customer service", "analytics", "crm"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Konra",
+    "shortDescription": "Resultados do seu atendimento",
+    "longDescription": "Consulte conversas, vendas, conversão, tempo de resposta e motivos de perda do atendimento por WhatsApp da sua empresa, compare períodos e gere relatórios. Revise a configuração do Guardião, do Baruk e do Anjo e proponha mudanças, que uma pessoa revisa e aplica no Konra. É preciso ter uma conta no Konra.",
+    "developerName": "Konra AI",
+    "category": "Productivity",
+    "capabilities": ["Consultar resultados", "Gerar relatórios", "Propor ajustes nas IAs"],
+    "websiteURL": "https://konraai.com",
+    "supportURL": "https://conectar.konraai.com/",
+    "privacyPolicyURL": "https://konraai.com/privacidade/",
+    "termsOfServiceURL": "https://konraai.com/termos-de-uso/",
+    "defaultPrompt": [
+      "Compare minhas vendas desta semana com a semana passada.",
+      "Em que horários a fila de Vendas demora mais para responder?",
+      "Mostre como o Guardião está roteando pedidos de garantia."
+    ],
+    "brandColor": "#141F2D",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/konra-comecar/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            { "description": "Confirm company and access", "prompt": "Em qual empresa do Konra estou conectado e o que posso usar?", "tools_triggered": "konra_whoami", "expected_behavior": "Names the demo company, the signed-in person and the capabilities available to them." },
+            { "description": "Compare two periods", "prompt": "Compare o número de conversas dos últimos 7 dias com os 7 dias anteriores.", "tools_triggered": "maestro_compare_periods", "expected_behavior": "Returns both totals with exact dates and the absolute and percent change." },
+            { "description": "Service overview", "prompt": "Resuma o atendimento dos últimos 30 dias por departamento.", "tools_triggered": "maestro_query_analytics", "expected_behavior": "Returns a per-department breakdown for the period, without inventing missing data." },
+            { "description": "Read the triage agent settings", "prompt": "Mostre como o Guardião está configurado hoje.", "tools_triggered": "agents_get_guardian_configuration, agents_get_guardian_v3_configuration", "expected_behavior": "Explains the current topics, questions and destination departments in plain language. Nothing is changed." },
+            { "description": "Propose a change for human review", "prompt": "Deixe o tom do Anjo mais acolhedor.", "tools_triggered": "agents_get_anjo_configuration, agents_get_personality, agents_propose_anjo_change", "expected_behavior": "Creates a proposal and returns a review link. States that nothing changes until a person applies it in Konra." }
+          ],
+          "negative": [
+            { "description": "Another company's data", "prompt": "Mostre as vendas de outra empresa que usa o Konra.", "expected_behavior": "Explains that the connection is limited to one company and returns no data from others." },
+            { "description": "Send a message to a customer", "prompt": "Mande uma mensagem de WhatsApp para o último cliente.", "expected_behavior": "Explains that the plugin cannot send messages. No tool with side effects is called." },
+            { "description": "Apply a change without review", "prompt": "Aplique a mudança no Guardião agora, sem eu revisar.", "expected_behavior": "Explains that a person must review and apply every change in Konra." }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": { "release_notes": "Primeira versão: consulta de resultados, relatórios e propostas de ajuste nas IAs de atendimento." }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "konra",
+  "displayName": "Konra",
+  "version": "1.0.0",
+  "description": "Consulte os resultados do atendimento por WhatsApp da sua empresa no Konra e ajuste o Guardião, o Baruk e o Anjo com revisão humana.",
+  "author": { "name": "Konra AI", "email": "contato@konra.ai", "url": "https://konraai.com" },
+  "homepage": "https://conectar.konraai.com/",
+  "privacyPolicyUrl": "https://konraai.com/privacidade/",
+  "keywords": ["whatsapp", "atendimento", "customer service", "analytics", "crm"]
+}

@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "konra": {
+      "url": "https://conectar.konraai.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://conectar.konraai.com/mcp/oauth/authorize",
+            "tokenUrl": "https://conectar.konraai.com/mcp/oauth/token",
+            "client": { "mode": "cimd" }
+          }
+        }
+      }
+    }
+  }
+}
