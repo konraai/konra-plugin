@@ -1,6 +1,6 @@
 ---
 name: konra-maestro
-description: Como consultar números e analisar o atendimento e as vendas no Konra com as ferramentas maestro_*. Use para perguntas sobre conversas, vendas, conversão, tempo de resposta, anúncios, comparação de períodos, desempenho de atendentes, motivos de perda, relatórios em PDF ou planilha, ou "por que esse número caiu".
+description: Como consultar números e analisar o atendimento e as vendas no Konra com as ferramentas maestro_*. Use para perguntas sobre conversas, vendas, conversão, tempo de resposta, anúncios, comparação de períodos, resultados por setor, motivos de perda, relatórios em PDF ou planilha, ou "por que esse número caiu".
 ---
 
 # Consultar o Maestro
@@ -19,12 +19,12 @@ Comece pela consulta mais simples que responde. A maioria das perguntas se resol
 |---|---|
 | Um número: vendas, ticket, conversão, tempo de resposta | `maestro_query_metric` (chaves em `maestro_list_metrics`) |
 | Este período contra o anterior | `maestro_compare_periods` |
-| Resumo, tendência, setores, atendentes, perdas, funil, horários | `maestro_query_analytics` |
+| Resumo, tendência, setores, perdas, funil, horários | `maestro_query_analytics` |
 | Espera, retorno do cliente, horário comercial | `maestro_operational_analytics` |
 | Anúncios: custo por lead, custo por venda, retorno | `maestro_ad_performance` |
 | Quantas conversas, mensagens ou contatos existem, e como se dividem | `maestro_explore_records` |
 | Assuntos das conversas | `maestro_topic_counts` |
-| Exemplos de texto | `maestro_search_conversations`, `maestro_attendant_examples`, `maestro_buyer_examples` |
+| Exemplos de texto | `maestro_search_conversations`, `maestro_buyer_examples` |
 | Diagnóstico que cruza vários temas | `maestro_start_analysis` |
 
 Se uma ferramenta não aparece, a pessoa não tem esse acesso. Diga isso em vez de improvisar com outra.
@@ -49,6 +49,6 @@ Se uma ferramenta não aparece, a pessoa não tem esse acesso. Diga isso em vez 
 - **Sem dado não é zero.** Custo vazio em anúncio significa gasto não sincronizado, não anúncio de graça.
 - **Exemplo não é tendência.** Três conversas mostram como algo acontece, não com que frequência.
 - **Junto não é por causa.** Duas coisas que mudaram ao mesmo tempo são uma hipótese; diga assim.
-- **Volume pequeno engana.** Ao comparar atendentes ou setores, mostre a quantidade ao lado da taxa.
+- **Volume pequeno engana.** Ao comparar setores, mostre a quantidade ao lado da taxa.
 - Assuntos classificados por IA cobrem só as conversas processadas. Não projete para o total.
-- Ao falar de uma pessoa da equipe, descreva o número e o contexto, sem julgamento.
+- **Nada por pessoa.** Os números são da empresa e dos setores. Se pedirem o desempenho de alguém da equipe, diga que ele fica no painel do Konra; não monte ranking a partir das conversas.
